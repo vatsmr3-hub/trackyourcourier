@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trace Your Courier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Trace Your Courier</h1>
+        <form method="POST">
+            <input type="text" name="tracking_id" placeholder="Enter Tracking ID" required>
+            <button type="submit">Track</button>
+        </form>
+
+        {% if tracking_data %}
+        <div class="result">
+            <h2>Tracking Number: {{ tracking_data.tracking_id }}</h2>
+            <ul>
+                <li><strong>{{ tracking_data.delivery_confirmed }}</strong> - ✅ Item Delivery Confirmed</li>
+                <li><strong>{{ tracking_data.item_shipped }}</strong> - 📦 Item Shipped</li>
+                <li><strong>{{ tracking_data.out_for_delivery }}</strong> - 🚚 Out for Delivery</li>
+                <li><strong>{{ tracking_data.item_received }}</strong> - 📥 Item Received</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
